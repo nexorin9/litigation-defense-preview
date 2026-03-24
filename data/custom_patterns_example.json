@@ -1,0 +1,28 @@
+{
+  "patterns": [
+    {
+      "id": "drug_001",
+      "pattern_type": "诊疗不规范",
+      "description": "用药医嘱缺少药品过敏史核对记录",
+      "keywords": ["过敏", "药物过敏", "用药", "医嘱", "皮试"],
+      "severity": 4,
+      "defense_suggestion": "提供过敏试验记录和患者过敏史声明，证明用药前已核对患者过敏信息。"
+    },
+    {
+      "id": "drug_002",
+      "pattern_type": "诊疗不规范",
+      "description": "抗菌药物使用超过推荐疗程未说明原因",
+      "keywords": ["抗菌药物", "抗生素", "疗程", "超期", "延长"],
+      "severity": 3,
+      "defense_suggestion": "提供临床药师的会诊意见和感染科复诊记录，说明延长用药的合理性。"
+    },
+    {
+      "id": "consult_001",
+      "pattern_type": "诊疗不规范",
+      "description": "疑难病例会诊记录缺少会诊意见汇总",
+      "keywords": ["会诊", "会诊意见", "汇总", "缺少", "疑难"],
+      "severity": 3,
+      "defense_suggestion": "补充会诊讨论记录本或电子会诊系统截图，证明会诊意见已完整记录。"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+# 自定义质疑模式示例配置
+# 此文件展示如何扩展默认质疑模式库
+# 注意: pattern_type 必须使用中文值，对应 PatternType 枚举
+
+# 质疑模式列表
+patterns:
+  # ========== 示例：药品不良反应相关质疑 ==========
+  - id: "drug_001"
+    pattern_type: "诊疗不规范"
+    description: "用药医嘱缺少药品过敏史核对记录"
+    keywords: ["过敏", "药物过敏", "用药", "医嘱", "皮试"]
+    severity: 4
+    defense_suggestion: "提供过敏试验记录和患者过敏史声明，证明用药前已核对患者过敏信息。"
+
+  - id: "drug_002"
+    pattern_type: "诊疗不规范"
+    description: "抗菌药物使用超过推荐疗程未说明原因"
+    keywords: ["抗菌药物", "抗生素", "疗程", "超期", "延长"]
+    severity: 3
+    defense_suggestion: "提供临床药师的会诊意见和感染科复诊记录，说明延长用药的合理性。"
+
+  # ========== 示例：病历归档相关质疑 ==========
+  - id: "archive_001"
+    pattern_type: "病历不完整"
+    description: "病历归档时间超过规定时限"
+    keywords: ["归档", "病历归档", "时限", "超期", "延迟"]
+    severity: 2
+    defense_suggestion: "说明特殊情况（如患者住院周期长、节假日等）导致的归档延迟，提供科室归档登记记录。"
+
+  - id: "archive_002"
+    pattern_type: "病历不完整"
+    description: "病历复印申请登记不完整"
+    keywords: ["复印", "病历复印", "登记", "申请", "不完整"]
+    severity: 2
+    defense_suggestion: "提供病历复印申请表的原件或存根联，证明申请登记的完整性。"
+
+  # ========== 示例：会诊相关质疑 ==========
+  - id: "consult_001"
+    pattern_type: "诊疗不规范"
+    description: "疑难病例会诊记录缺少会诊意见汇总"
+    keywords: ["会诊", "会诊意见", "汇总", "缺少", "疑难"]
+    severity: 3
+    defense_suggestion: "补充会诊讨论记录本或电子会诊系统截图，证明会诊意见已完整记录。"
+
+  - id: "consult_002"
+    pattern_type: "时间逻辑矛盾"
+    description: "会诊申请时间早于会诊医师到达时间"
+    keywords: ["会诊", "申请", "到达", "时间", "矛盾"]
+    severity: 3
+    defense_suggestion: "核实会诊申请提交时间和实际会诊时间，说明时间记录的口径差异。"
+
+  # ========== 示例：输血相关质疑 ==========
+  - id: "transfusion_001"
+    pattern_type: "知情同意缺陷"
+    description: "输血记录缺少输血反应观察记录"
+    keywords: ["输血", "输血反应", "观察", "记录", "缺少"]
+    severity: 4
+    defense_suggestion: "提供护理记录中输血前、中、后的生命体征记录，证明输血反应观察已执行。"
+
+  - id: "transfusion_002"
+    pattern_type: "诊疗不规范"
+    description: "紧急输血未在病程记录中说明原因"
+    keywords: ["紧急输血", "病程记录", "原因", "说明", "未记录"]
+    severity: 4
+    defense_suggestion: "补充当时的紧急情况说明（如患者大出血、休克等），提供抢救记录作为佐证。"
+
+  # ========== 示例：手术相关质疑 ==========
+  - id: "surgery_001"
+    pattern_type: "时间逻辑矛盾"
+    description: "手术安全核查表签字时间早于手术开始时间"
+    keywords: ["手术安全核查", "签字", "时间", "矛盾", "核查表"]
+    severity: 4
+    defense_suggestion: "说明手术安全核查的时间节点（麻醉前、划刀前、出手术室前），提供完整的核查表记录。"
+
+  - id: "surgery_002"
+    pattern_type: "病历不完整"
+    description: "手术器械清点记录不完整"
+    keywords: ["手术器械", "清点", "记录", "不完整", "缺少"]
+    severity: 5
+    defense_suggestion: "提供完整的手术器械清点记录表和巡回护士签名，证明器械清点已按规定执行。"
+
+  # ========== 示例：知情同意补充质疑 ==========
+  - id: "consent_001"
+    pattern_type: "知情同意缺陷"
+    description: "特殊治疗知情同意书缺少患者有效联系方式"
+    keywords: ["知情同意", "联系方式", "患者", "特殊治疗", "缺少"]
+    severity: 2
+    defense_suggestion: "提供患者入院时填写的联系方式登记表，证明联系方式已留存。"
+
+  - id: "consent_002"
+    pattern_type: "知情同意缺陷"
+    description: "病情告知书缺少告知时间和告知医师签名"
+    keywords: ["病情告知", "告知时间", "医师签名", "缺少", "告知书"]
+    severity: 3
+    defense_suggestion: "补充告知医师的补签声明，说明当时口头告知的情况，可提供家属确认短信等佐证。"
